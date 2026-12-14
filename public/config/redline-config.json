@@ -1,0 +1,4 @@
+{
+  "baseUrl": "http://jad.localhost/redline",
+  "didPrefix": "did:web:identity.jad.localhost:"
+}

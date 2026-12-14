@@ -1,0 +1,15 @@
+{
+  "did": {
+    "scheme": "http"
+  },
+  "upload": {
+    "maxFileSize": 10485760,
+    "allowedFileTypes": []
+  },
+  "fileSharing": {
+    "baseUrl": "http://file-sharing-app.localhost"
+  },
+  "siglet": {
+    "baseUrl": "http://edc-proxy.localhost/proxy/siglet"
+  }
+}

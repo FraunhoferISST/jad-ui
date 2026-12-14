@@ -1,0 +1,51 @@
+<div class="flex min-h-screen items-center justify-center bg-base-200 p-4">
+  <div class="card w-full max-w-lg bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h1 class="card-title justify-center text-2xl">Request Tenant</h1>
+      <p class="text-center text-sm text-base-content/60">
+        Submit a tenant registration. Your tenant admin can join dataspaces after onboarding.
+      </p>
+
+      @if (submittedName(); as name) {
+        <div role="status" class="alert alert-success mt-4">
+          <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
+          <span>
+            Registration for <span class="font-semibold">{{ name }}</span> submitted. The service
+            provider will review your application.
+          </span>
+        </div>
+        <a routerLink="/login" class="btn btn-primary btn-block mt-4">Back to sign in</a>
+      } @else {
+        @if (error()) {
+          <div role="alert" class="alert alert-error mt-2">
+            <span>{{ error() }}</span>
+          </div>
+        }
+        <form class="mt-2 flex flex-col gap-4" [formGroup]="form" (ngSubmit)="submit()">
+          <fieldset class="fieldset rounded-box border border-base-300 bg-base-200 p-4">
+            <legend class="fieldset-legend">Tenant Data</legend>
+            <label for="tenant-name" class="label">Tenant Name (required)</label>
+            <input
+              id="tenant-name"
+              type="text"
+              class="input w-full"
+              placeholder="Tenant name"
+              formControlName="tenantName"
+              autocomplete="organization"
+              required
+            />
+          </fieldset>
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
+            @if (submitting()) {
+              <span class="loading loading-spinner loading-sm" aria-hidden="true"></span>
+            }
+            Submit Registration
+          </button>
+          <a routerLink="/login" class="link link-hover text-center text-sm text-base-content/60">
+            Back to sign in
+          </a>
+        </form>
+      }
+    </div>
+  </div>
+</div>

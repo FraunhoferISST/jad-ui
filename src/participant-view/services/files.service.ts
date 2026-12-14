@@ -1,0 +1,65 @@
+import { inject, Injectable } from '@angular/core';
+
+import { FileAsset } from '../models/file-asset.model';
+import { FileSharingFileResource } from '../models/file-sharing-data.model';
+import { asNumber, asString } from '../utils/cast.utils';
+import { CatalogService } from './catalog.service';
+import { FileSharingApiService } from './file-sharing-api.service';
+
+@Injectable({ providedIn: 'root' })
+export class FilesService {
+  private readonly fileSharing = inject(FileSharingApiService);
+  private readonly catalog = inject(CatalogService);
+
+  private async getAllFilesWithCatalogAccess(): Promise<FileAsset[]> {
+    const localFiles = await this.fileSharing.listFiles();
+    const mappedLocal = localFiles.map((file) => this.mapFileSharingResource(file));
+
+    const catalogFiles = await this.catalog.getCatalogForAllPartners();
+    const all = [...mappedLocal, ...catalogFiles];
+    await this.catalog.matchContractsToFiles(all);
+
+    const unique = new Map<string, FileAsset>();
+    for (const file of all) {
+      if (!unique.has(file.id)) {
+        unique.set(file.id, file);
+      }
+    }
+
+    return [...unique.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  async getFilesForFilesView(): Promise<FileAsset[]> {
+    const files = await this.getAllFilesWithCatalogAccess();
+    return files.filter((file) => file.origin === 'owned' || (file.agreements?.length ?? 0) > 0);
+  }
+
+  async getFilesForExploreView(): Promise<FileAsset[]> {
+    const files = await this.getAllFilesWithCatalogAccess();
+    return files.filter((file) => file.origin === 'remote');
+  }
+
+  private mapFileSharingResource(file: FileSharingFileResource): FileAsset {
+    const metadata = file.metadata ?? {};
+    const uploadedAt =
+      typeof file.uploadTimestamp === 'number' && Number.isFinite(file.uploadTimestamp)
+        ? new Date(file.uploadTimestamp).toISOString()
+        : '';
+
+    return {
+      id: file.id ?? '',
+      name:
+        file.fileName ??
+        asString(metadata['fileName']) ??
+        asString(metadata['name']) ??
+        file.id ??
+        '',
+      type: file.contentType,
+      uploadedAt,
+      size: asNumber(metadata['size']) ?? file.contentLength ?? 0,
+      origin: (asString(metadata['origin']) as 'owned' | 'remote' | undefined) ?? 'owned',
+      assetId: asString(metadata['assetId']),
+      contractDefinitionId: asString(metadata['contractDefinitionId']),
+    };
+  }
+}

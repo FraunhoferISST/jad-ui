@@ -1,0 +1,92 @@
+{
+  "healthCheckIntervalSeconds": 30,
+  "enableUserConfig": false,
+  "menuItems": [
+    {
+      "text": "Home",
+      "materialSymbol": "home_app_logo",
+      "routerPath": "home",
+      "divider": true
+    },
+    {
+      "text": "Dataspaces",
+      "materialSymbol": "hub",
+      "routerPath": "dataspaces",
+      "viewDescription": "Join dataspaces and manage the tenant's membership roles, agreement types and properties. Leaving removes membership and partner references without deprovisioning participant resources."
+    },
+    {
+      "text": "Partners",
+      "materialSymbol": "groups",
+      "routerPath": "partners",
+      "viewDescription": "The partners view lets participants manage partner references per joined dataspace: add registered participants or unregistered identifiers to a chosen dataspace and inspect the partners stored for each dataspace."
+    },
+    {
+      "text": "Policy Builder",
+      "materialSymbol": "construction",
+      "routerPath": "policy-builder",
+      "viewDescription": "Build policy definitions from the JAD policy schema using dynamic constraint building blocks, preview and validate the request, and create a named policy in the selected participant connector.",
+      "divider": true
+    },
+    {
+      "text": "Files",
+      "materialSymbol": "upload_file",
+      "routerPath": "files",
+      "viewDescription": "The files view lets tenant users upload files under an existing contract definition, review sharing state, inspect agreement history, and download contracted remote data."
+    },
+    {
+      "text": "Explore",
+      "materialSymbol": "travel_explore",
+      "routerPath": "explore",
+      "viewDescription": "The explore view lets participants discover remote files from connected partners, request access contracts, and trigger data transfers for downloads once access is granted.",
+      "divider": true
+    },
+    {
+      "text": "Catalog",
+      "materialSymbol": "book_ribbon",
+      "routerPath": "catalog",
+      "viewDescription": "In the catalog view you can browse datasets of other connectors. For each dataset you can run contract negotiations to consume the data afterwards. If the selected connector has a federated catalog, the available datasets of other participants will be displayed automatically. Otherwise, you can request the catalog of other connectors configured in the dashboard. At any time you can request the catalog of unknown connectors by requesting it manually."
+    },
+    {
+      "text": "Assets",
+      "materialSymbol": "deployed_code_update",
+      "routerPath": "assets",
+      "viewDescription": "The asset view allows you to create, edit and delete the assets (datasets) in your connector. An asset represents any data that can be shared, for example static files, streaming data or API access. The dashboard only allows you to create assets with data types that your data plane(s) support."
+    },
+    {
+      "text": "Policy Definitions",
+      "materialSymbol": "policy",
+      "routerPath": "policies",
+      "viewDescription": "The policy definitions view allows you to create, edit and delete policies. Policies are a generic way of defining a set of duties, rights, or obligations. EDC and DSP express policies with ODRL."
+    },
+    {
+      "text": "Contract Definitions",
+      "materialSymbol": "contract_edit",
+      "routerPath": "contract-definitions",
+      "viewDescription": "The contract definitions view allows you to create, edit and delete contract definitions. Contract definitions link assets and policies by declaring which policies apply to a set of assets. Contract definitions contain two types of policies: an access policy (who can see or discover the data contract offer) and a contract policy (the actual terms and conditions of data use once a contract has been agreed upon)."
+    },
+    {
+      "text": "Contracts",
+      "materialSymbol": "handshake",
+      "routerPath": "contracts",
+      "viewDescription": "The contract view allows you to browse all contract negotiations that have been finished with an agreement. You can switch between providing and consuming contracts of the selected connector. For consuming contracts a transfer process can be started to receive the asset."
+    },
+    {
+      "text": "Transfer History",
+      "materialSymbol": "schedule_send",
+      "routerPath": "transfer-history",
+      "viewDescription": "The transfer history view lets you browse and deprovision finished and ongoing transfer processes. You can switch between providing and consuming transfer processes of the selected connector."
+    },
+    {
+      "text": "Open Registrations",
+      "materialSymbol": "how_to_reg",
+      "routerPath": "open-registrations",
+      "viewDescription": "The open registrations view lists tenants that have been registered but are not deployed yet, including requests submitted via the public registration form. From here operators manage dataspaces, register new tenants under the seeded service provider, and deploy a tenant's participants to move them into the Tenants view."
+    },
+    {
+      "text": "Tenants",
+      "materialSymbol": "groups",
+      "routerPath": "tenants",
+      "viewDescription": "The tenants view lists deployed tenants — those whose participants already have running agents. You can monitor each tenant's participants, agents and dataspace memberships."
+    }
+  ]
+}

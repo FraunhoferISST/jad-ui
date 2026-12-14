@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+@import 'material-symbols/rounded.css';
+@source '../node_modules/@eclipse-edc/dashboard-core/';
+/* Keep these theme names aligned with src/app/shell/themes.ts. */
+@plugin 'daisyui' {
+  themes:
+    light,
+    dark,
+    dim --prefersdark,
+    aqua,
+    nord,
+    synthwave,
+    forest,
+    dracula,
+    night,
+    coffee,
+    emerald --default;
+}
+
+/* Only the bounded policy workspace opts out of the library shell's content
+   overflow. Other routed views retain their existing page-level scrolling. */
+#router-content:has(> app-policy-builder) {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}

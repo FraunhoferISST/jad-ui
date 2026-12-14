@@ -1,0 +1,72 @@
+@let file = this.file();
+<div class="flex max-h-[calc(95vh-6rem)] flex-col gap-6 overflow-y-auto pr-1">
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold">{{ file.name || 'N/A' }}</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        @if (hasAccess()) {
+          <span class="badge badge-success badge-soft">Has access</span>
+          <button
+            class="btn btn-primary btn-sm"
+            type="button"
+            [disabled]="requestingTransfer()"
+            (click)="download()"
+          >
+            @if (requestingTransfer()) {
+              <span class="loading loading-spinner loading-xs"></span>
+              Downloading
+            } @else {
+              <span class="material-symbols-rounded">download</span>
+              Download
+            }
+          </button>
+        } @else {
+          <span class="badge badge-warning badge-soft">No access</span>
+          <button
+            class="btn btn-sm"
+            type="button"
+            [disabled]="requestingAccess()"
+            (click)="requestAccess()"
+          >
+            @if (requestingAccess()) {
+              <span class="loading loading-spinner loading-xs"></span>
+              Requesting
+            } @else {
+              <span class="material-symbols-rounded">lock_open_right</span>
+              Request access
+            }
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-xl border border-base-300 bg-base-200 p-3">
+        <p class="text-xs uppercase tracking-wide text-base-content/60">Company</p>
+        <p class="font-medium">{{ file.partnerName || 'N/A' }}</p>
+      </div>
+      <div class="rounded-xl border border-base-300 bg-base-200 p-3">
+        <p class="text-xs uppercase tracking-wide text-base-content/60">File type</p>
+        <p class="font-medium">{{ file.type || 'N/A' }}</p>
+      </div>
+      <div class="rounded-xl border border-base-300 bg-base-200 p-3">
+        <p class="text-xs uppercase tracking-wide text-base-content/60">File size</p>
+        <p class="font-medium">{{ formatFileSize(file.size) }}</p>
+      </div>
+    </div>
+
+    <section class="rounded-xl bg-base-200 p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-semibold">Shared by</h2>
+        <span class="badge badge-secondary">{{ file.origin | titlecase }}</span>
+      </div>
+      <span class="badge badge-outline">
+        {{ file.partnerName || file.partnerDid || 'N/A' }}
+      </span>
+    </section>
+
+    <app-file-activity [file]="file" (agreementsLoaded)="onAgreementsLoaded($event)" />
+  </div>
+</div>

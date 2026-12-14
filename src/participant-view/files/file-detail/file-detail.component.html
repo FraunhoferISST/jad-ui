@@ -1,0 +1,89 @@
+@let file = this.file();
+@let sharing = this.contractSharing();
+<div class="flex max-h-[calc(95vh-6rem)] flex-col gap-6 overflow-y-auto pr-1">
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold">{{ file.name || 'N/A' }}</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          class="btn btn-primary btn-sm"
+          type="button"
+          [disabled]="requestingTransfer()"
+          (click)="download()"
+        >
+          @if (requestingTransfer()) {
+            <span class="loading loading-spinner loading-xs"></span>
+            Downloading
+          } @else {
+            <span class="material-symbols-rounded">download</span>
+            Download
+          }
+        </button>
+      </div>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div class="rounded-xl border border-base-300 bg-base-200 p-3">
+        <p class="text-xs uppercase tracking-wide text-base-content/60">File type</p>
+        <p class="font-medium">{{ file.type || 'N/A' }}</p>
+      </div>
+      <div class="rounded-xl border border-base-300 bg-base-200 p-3">
+        <p class="text-xs uppercase tracking-wide text-base-content/60">File size</p>
+        <p class="font-medium">{{ formatFileSize(file.size) }}</p>
+      </div>
+      @if (file.origin === 'owned') {
+        <div class="rounded-xl border border-base-300 bg-base-200 p-3 sm:col-span-2">
+          <p class="text-xs uppercase tracking-wide text-base-content/60">Contract definition</p>
+          <p class="break-all font-medium">
+            {{ file.contractDefinitionId || 'No contract definition linked.' }}
+          </p>
+        </div>
+      }
+    </div>
+
+    <section class="rounded-xl bg-base-200 p-4">
+      @if (file.origin === 'remote') {
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-semibold">Shared by</h2>
+          <span class="badge badge-secondary">
+            {{ file.origin | titlecase }}
+          </span>
+        </div>
+        <span class="badge badge-outline">
+          {{ file.partnerName || file.partnerDid || 'N/A' }}
+        </span>
+      } @else {
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-semibold">Shared with</h2>
+          <span class="badge badge-primary">
+            {{ file.origin | titlecase }}
+          </span>
+        </div>
+        @if (loadingSharing()) {
+          <span
+            class="loading loading-spinner loading-sm"
+            role="status"
+            aria-label="Loading shared partners"
+          ></span>
+        } @else {
+          <div aria-live="polite">
+            <p class="font-medium">
+              {{ sharing?.summary || 'Partner access unavailable' }}
+            </p>
+            @if (sharing && sharing.partners.length !== 0) {
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm" aria-label="Shared partners">
+                @for (partner of sharing.partners; track partner.identifier) {
+                  <li class="break-all">{{ partner.nickname || partner.identifier }}</li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      }
+    </section>
+
+    <app-file-activity [file]="file" [contractSharing]="contractSharing()" />
+  </div>
+</div>
